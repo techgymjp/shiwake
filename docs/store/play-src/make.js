@@ -1,4 +1,5 @@
 // Google Play 用の多言語ストア画像を作る（スクリーンショット 1080×1920 にキャプション帯、フィーチャーグラフィック 1024×500）
+// 出力: docs/store/play/<言語>/（play-publisher の Upload store listing 用）と fastlane/metadata/android/<言語>/images/
 // 使い方: リポジトリの直下で node docs/store/play-src/make.js（Playwright が必要）。キャプションと各言語のタイトルは captions.json
 // ゲーム画面は docs/store/{ja,en}-*.png を使う（ja-JP は日本語版、それ以外は英語版。ゲームは日本語・英語のみ対応のため）
 const fs = require('fs');
@@ -8,6 +9,7 @@ const REPO = path.join(__dirname, '..', '..', '..');
 const FishArt = require(REPO + '/js/fish.js');
 const C = JSON.parse(fs.readFileSync(path.join(__dirname, 'captions.json'), 'utf8'));
 const OUT = REPO + '/docs/store/play';
+const FASTLANE = REPO + '/fastlane/metadata/android';
 const SCENES = ['1-title', '2-order', '3-correct', '4-guide', '5-result'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800;900&family=Nunito:wght@800;900&family=Noto+Sans+KR:wght@800;900&family=Noto+Sans+TC:wght@800;900&family=Noto+Sans+Thai:wght@800;900&family=Noto+Sans+Arabic:wght@800;900&display=block';
 const bg = 'radial-gradient(circle at 15% 8%,#fff7c2 0 11%,transparent 12%),repeating-linear-gradient(135deg,#7fdcf0 0 40px,#8fe2f3 40px 80px)';
@@ -36,6 +38,9 @@ const card = (k, w, rot) => `<div style="width:${w}px;background:#fff;border:${M
       await p.evaluate(() => document.fonts.ready);
       await p.waitForTimeout(300);
       await p.screenshot({ path: path.join(dir, `${SCENES[i]}.jpg`), type: 'jpeg', quality: 90 });
+      // fastlane の置き場所（表示順の番号.png）にも書き出す
+      fs.mkdirSync(path.join(FASTLANE, lang, 'images', 'phoneScreenshots'), { recursive: true });
+      await p.screenshot({ path: path.join(FASTLANE, lang, 'images', 'phoneScreenshots', `${i + 1}.png`) });
     }
     // フィーチャーグラフィック：その言語のタイトルと、そっくりな2匹
     await p.setViewportSize({ width: 1024, height: 500 });
@@ -54,6 +59,7 @@ const card = (k, w, rot) => `<div style="width:${w}px;background:#fff;border:${M
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
     await p.screenshot({ path: path.join(OUT, lang, 'feature-graphic.png') });
+    await p.screenshot({ path: path.join(FASTLANE, lang, 'images', 'featureGraphic.png') });
     // 使ったフォントが本当に読み込めたか
     const ok = await p.evaluate((f) => document.fonts.check(`900 40px '${f}'`), c.font);
     console.log(lang, 'font loaded:', ok);
