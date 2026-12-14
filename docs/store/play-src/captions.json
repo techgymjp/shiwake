@@ -1,0 +1,206 @@
+{
+ "ja-JP": {
+  "title": "魚仕分け - そっくりな魚を見分けるクイズ",
+  "shots": "ja",
+  "rtl": false,
+  "font": "M PLUS Rounded 1c",
+  "caps": [
+   "そっくりな魚100組、\n正しいのはどっち？",
+   "寿司屋の大将の\n注文にこたえよう",
+   "答えるたびに\n見分けポイントを解説",
+   "見分け図鑑で\n全100組をおさらい",
+   "正解数とタイムで\nランキングに挑戦"
+  ],
+  "titleLines": [
+   "魚仕分け -",
+   "そっくりな魚を",
+   "見分けるクイズ"
+  ]
+ },
+ "en-US": {
+  "title": "Fish ID Quiz: Spot the Twin",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 pairs of look-alike fish. Which is which?",
+   "Fill the sushi chef's orders",
+   "Learn how to tell them apart after every answer",
+   "Review all 100 pairs in the Fish Guide",
+   "Beat your best score and time"
+  ]
+ },
+ "es-419": {
+  "title": "Quiz de peces: ¿cuál es cuál?",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 pares de peces parecidos. ¿Cuál es cuál?",
+   "Atiende los pedidos del chef de sushi",
+   "Aprende a distinguirlos después de cada respuesta",
+   "Repasa los 100 pares en la Guía de peces",
+   "Supera tu mejor puntuación y tiempo"
+  ]
+ },
+ "pt-BR": {
+  "title": "Quiz dos Peixes Gêmeos",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 pares de peixes parecidos. Qual é qual?",
+   "Atenda aos pedidos do chef de sushi",
+   "Aprenda a diferenciá-los a cada resposta",
+   "Revise os 100 pares no Guia de peixes",
+   "Supere sua melhor pontuação e tempo"
+  ]
+ },
+ "de-DE": {
+  "title": "Fisch-Quiz: Doppelgänger",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 Paare ähnlicher Fische. Welcher ist welcher?",
+   "Erfülle die Bestellungen des Sushi-Kochs",
+   "Nach jeder Antwort lernst du den Unterschied",
+   "Alle 100 Paare im Fischführer nachschlagen",
+   "Schlage deine Bestzeit und Punktzahl"
+  ]
+ },
+ "fr-FR": {
+  "title": "Quiz poissons : les sosies",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 paires de poissons qui se ressemblent. Lequel est lequel ?",
+   "Servez les commandes du chef sushi",
+   "Apprenez à les distinguer après chaque réponse",
+   "Revoyez les 100 paires dans le guide des poissons",
+   "Battez votre meilleur score et votre meilleur temps"
+  ]
+ },
+ "it-IT": {
+  "title": "Quiz pesci: trova il gemello",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 coppie di pesci simili. Qual è quale?",
+   "Soddisfa gli ordini dello chef di sushi",
+   "Dopo ogni risposta impari a distinguerli",
+   "Ripassa tutte le 100 coppie nella Guida ai pesci",
+   "Batti il tuo record di punti e tempo"
+  ]
+ },
+ "ko-KR": {
+  "title": "생선 구별 퀴즈: 닮은꼴 찾기",
+  "shots": "en",
+  "rtl": false,
+  "font": "Noto Sans KR",
+  "caps": [
+   "닮은 생선 100쌍, 어느 쪽이 정답일까?",
+   "초밥 셰프의 주문에 답하세요",
+   "답할 때마다 구별 포인트를 알려 줘요",
+   "생선 도감에서 100쌍을 모두 복습",
+   "정답 수와 시간으로 최고 기록에 도전"
+  ]
+ },
+ "zh-TW": {
+  "title": "魚類辨識測驗：分辨相似魚",
+  "shots": "en",
+  "rtl": false,
+  "font": "Noto Sans TC",
+  "caps": [
+   "100組相似的魚，\n哪一條才對？",
+   "回應壽司師傅的點單",
+   "每次作答後\n告訴你分辨重點",
+   "在魚類圖鑑\n複習全部100組",
+   "用答對題數和時間\n挑戰最佳紀錄"
+  ]
+ },
+ "id": {
+  "title": "Kuis Ikan: Mana yang Benar?",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 pasang ikan yang mirip. Mana yang benar?",
+   "Penuhi pesanan koki sushi",
+   "Pelajari cara membedakannya setiap kali menjawab",
+   "Ulas ke-100 pasang di Panduan Ikan",
+   "Kalahkan skor dan waktu terbaikmu"
+  ]
+ },
+ "ru-RU": {
+  "title": "Угадай рыбу: найди двойника",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 пар похожих рыб. Где какая?",
+   "Выполняйте заказы шеф-повара суши",
+   "После каждого ответа — подсказка, как их различить",
+   "Все 100 пар в справочнике рыб",
+   "Побейте свой лучший счёт и время"
+  ]
+ },
+ "vi": {
+  "title": "Đố nhận diện cá: Tìm song sinh",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "100 cặp cá giống nhau. Con nào đúng?",
+   "Đáp ứng món mà đầu bếp sushi gọi",
+   "Học cách phân biệt sau mỗi câu trả lời",
+   "Ôn lại cả 100 cặp trong Cẩm nang cá",
+   "Phá kỷ lục điểm số và thời gian của bạn"
+  ]
+ },
+ "tr-TR": {
+  "title": "Balık Bilmecesi: İkizi Bul",
+  "shots": "en",
+  "rtl": false,
+  "font": "Nunito",
+  "caps": [
+   "Birbirine benzeyen 100 balık çifti. Hangisi hangisi?",
+   "Suşi şefinin siparişlerini karşıla",
+   "Her cevaptan sonra farkı öğren",
+   "Balık Rehberi'nde 100 çiftin hepsini incele",
+   "En iyi puanını ve süreni geç"
+  ]
+ },
+ "th": {
+  "title": "ควิซแยกปลา: หาปลาฝาแฝด",
+  "shots": "en",
+  "rtl": false,
+  "font": "Noto Sans Thai",
+  "caps": [
+   "ปลาหน้าคล้าย 100 คู่\nตัวไหนคือตัวที่ใช่?",
+   "รับออร์เดอร์จากเชฟซูชิ",
+   "เรียนรู้วิธีแยกแยะ\nหลังตอบทุกข้อ",
+   "ทบทวนครบ 100 คู่ในคู่มือปลา",
+   "ทำลายสถิติคะแนน\nและเวลาของคุณ"
+  ],
+  "titleLines": [
+   "ควิซแยกปลา:",
+   "หาปลาฝาแฝด"
+  ]
+ },
+ "ar": {
+  "title": "اختبار الأسماك: ابحث عن التوأم",
+  "shots": "en",
+  "rtl": true,
+  "font": "Noto Sans Arabic",
+  "caps": [
+   "100 زوج من الأسماك المتشابهة.\nأيّها الصحيح؟",
+   "لبِّ طلبات طاهي السوشي",
+   "تعلّم كيف تفرّق بينها\nبعد كل إجابة",
+   "راجع الأزواج المئة\nفي دليل الأسماك",
+   "حطّم أفضل نتيجة\nوأسرع وقت لك"
+  ]
+ }
+}
