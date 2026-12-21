@@ -1,7 +1,7 @@
 // Google Play 用の多言語ストア画像を作る（スクリーンショット 1080×1920 にキャプション帯、フィーチャーグラフィック 1024×500）
 // 出力: docs/store/play/<言語>/（play-publisher の Upload store listing 用）と fastlane/metadata/android/<言語>/images/
 // 使い方: リポジトリの直下で node docs/store/play-src/make.js（Playwright が必要）。キャプションと各言語のタイトルは captions.json
-// ゲーム画面は docs/store/{ja,en}-*.png を使う（ja-JP は日本語版、それ以外は英語版。ゲームは日本語・英語のみ対応のため）
+// ゲーム画面は capture.js で撮った docs/store/shots/<言語>-*.png（captions.json の shots がその言語のコード）
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -26,7 +26,7 @@ const card = (k, w, rot) => `<div style="width:${w}px;background:#fff;border:${M
     // スクリーンショット：上にキャプションの帯、下にゲーム画面
     await p.setViewportSize({ width: 1080, height: 1920 });
     for (let i = 0; i < SCENES.length; i++) {
-      const shot = 'data:image/png;base64,' + fs.readFileSync(`${REPO}/docs/store/${c.shots}-${SCENES[i]}.png`).toString('base64');
+      const shot = 'data:image/png;base64,' + fs.readFileSync(`${REPO}/docs/store/shots/${c.shots}-${SCENES[i]}.png`).toString('base64');
       const size = c.caps[i].length > 34 ? 58 : 66;
       // フランス語は「?」「:」の前で改行しない（ノーブレークスペースにする）
       const fix = (t) => (lang === 'fr-FR' ? t.replace(/ ([?:!;])/g, '\u00a0$1') : t);

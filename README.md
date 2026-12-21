@@ -4,7 +4,7 @@
 
 ## 遊び方
 
-日本語と英語に対応しています（右上の「English / 日本語」で切り替え。`?lang=en` を付けたURLで英語版を直接開けます。初回はブラウザの言語に合わせて自動で選びます）。
+15 言語に対応しています（日本語・英語・スペイン語・ポルトガル語（ブラジル）・ドイツ語・フランス語・イタリア語・韓国語・中国語（繁体字）・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語）。初回は端末の言語に合わせて自動で選び、右上の言語メニューで切り替えられます。Web 版は `?lang=de` のように言語コード（ja en es pt de fr it ko zh id ru vi tr th ar）を付けた URL でその言語を直接開けます。アラビア語は右から左の表示になります。
 
 ▶ **https://techgymjp.github.io/shiwake/** で遊べます。
 
@@ -40,8 +40,8 @@
 - `js/sound.js` … 効果音・BGM（Web Audio で合成）と大将の声（音声合成）
 - `img/ogp.png` … SNS でリンクを貼ったときに表示される画像
 - `js/ranking.js` … ランキングの保存と並べ替え
-- `js/i18n.js` … 画面の文言と大将のセリフ（日本語・英語）、言語の切り替え
-- `js/data-en.js` … 魚の英語名と見分けポイントの英訳
+- `js/i18n.js` … 言語の一覧・自動選択・切り替え（文言そのものは書かない）
+- `js/lang/<言語>.js` … 言語ごとの文言（画面・大将のセリフ・ジャンル・難易度・魚の名前・見分けポイント）。日本語の魚の名前と見分けポイントは `js/data.js`
 - `js/ads.js` … 広告（Android アプリのときだけ動く）
 - `js/ads-config.js`・`js/build-info.js` … 広告のモードとバージョン表示（アプリのビルド時に生成し直す）
 - `android/` … Android アプリのプロジェクト（Capacitor）
@@ -66,7 +66,7 @@
 構成は techgymjp/jet-fighter の `docs/ANDROID_PORTING.md`、techgymjp/jackal と同じです。
 
 - パッケージ名: `jp.techgym.shiwake`
-- アプリ名: ホーム画面で「魚仕分け」（英語の端末では Fish Shiwake）
+- アプリ名: ホーム画面で「魚仕分け」（ほかの言語の端末ではその言語の名前。`android/app/src/main/res/values-<言語>/strings.xml`）
 - 縦画面固定・全画面・プレイ中は画面を消さない
 - 戻るボタン: プレイ中は一時停止（一時停止中なら再開）、タイトル・結果画面ではアプリを終了、図鑑・ランキングではタイトルへ
 - 別アプリに切り替えると自動で一時停止して音を止める（止めている間はタイムに数えない）。問題画面の左上の「❚❚」でも一時停止できる
@@ -98,7 +98,7 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 手元で試すとき: `npm install` → `npm run android:sync` → `npm run android:open`（Android Studio が必要）。
 
 **Web 版だけの部分はアプリに入れない**：Google Play へのリンクと、結果画面の X・LINE・Facebook のボタンは Web 版だけのものです。
-`index.html` では `<!-- web-only -->` 〜 `<!-- /web-only -->`、`js/game.js`・`js/i18n.js` では `// web-only:start` 〜 `// web-only:end` で囲んであり、
+`index.html` では `<!-- web-only -->` 〜 `<!-- /web-only -->`、`js/game.js`・`js/i18n.js`・`js/lang/*.js` では `// web-only:start` 〜 `// web-only:end` で囲んであり、
 アプリ用のビルド（`npm run build:app`。`android:sync`・`ios:sync`・`ios:release` と GitHub Actions はこれを使う）で取り除きます。
 取り除いたあとに Google Play などへのリンクが残っていたら、ビルドが止まります。
 アプリの中で隠しているだけの機能は、iOS の審査で「審査中に隠した機能」（Guideline 5.6）と見なされるためです。Web 版だけの部分を足すときは、必ずこの目印で囲んでください。

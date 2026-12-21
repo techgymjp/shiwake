@@ -32,7 +32,7 @@
  },
  "es-419": {
   "title": "Quiz de peces: ¿cuál es cuál?",
-  "shots": "en",
+  "shots": "es",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -45,7 +45,7 @@
  },
  "pt-BR": {
   "title": "Quiz dos Peixes Gêmeos",
-  "shots": "en",
+  "shots": "pt",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -58,7 +58,7 @@
  },
  "de-DE": {
   "title": "Fisch-Quiz: Doppelgänger",
-  "shots": "en",
+  "shots": "de",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -71,7 +71,7 @@
  },
  "fr-FR": {
   "title": "Quiz poissons : les sosies",
-  "shots": "en",
+  "shots": "fr",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -84,7 +84,7 @@
  },
  "it-IT": {
   "title": "Quiz pesci: trova il gemello",
-  "shots": "en",
+  "shots": "it",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -97,7 +97,7 @@
  },
  "ko-KR": {
   "title": "생선 구별 퀴즈: 닮은꼴 찾기",
-  "shots": "en",
+  "shots": "ko",
   "rtl": false,
   "font": "Noto Sans KR",
   "caps": [
@@ -110,7 +110,7 @@
  },
  "zh-TW": {
   "title": "魚類辨識測驗：分辨相似魚",
-  "shots": "en",
+  "shots": "zh",
   "rtl": false,
   "font": "Noto Sans TC",
   "caps": [
@@ -123,7 +123,7 @@
  },
  "id": {
   "title": "Kuis Ikan: Mana yang Benar?",
-  "shots": "en",
+  "shots": "id",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -136,7 +136,7 @@
  },
  "ru-RU": {
   "title": "Угадай рыбу: найди двойника",
-  "shots": "en",
+  "shots": "ru",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -149,7 +149,7 @@
  },
  "vi": {
   "title": "Đố nhận diện cá: Tìm song sinh",
-  "shots": "en",
+  "shots": "vi",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -162,7 +162,7 @@
  },
  "tr-TR": {
   "title": "Balık Bilmecesi: İkizi Bul",
-  "shots": "en",
+  "shots": "tr",
   "rtl": false,
   "font": "Nunito",
   "caps": [
@@ -175,7 +175,7 @@
  },
  "th": {
   "title": "ควิซแยกปลา: หาปลาฝาแฝด",
-  "shots": "en",
+  "shots": "th",
   "rtl": false,
   "font": "Noto Sans Thai",
   "caps": [
@@ -192,7 +192,7 @@
  },
  "ar": {
   "title": "اختبار الأسماك: ابحث عن التوأم",
-  "shots": "en",
+  "shots": "ar",
   "rtl": true,
   "font": "Noto Sans Arabic",
   "caps": [

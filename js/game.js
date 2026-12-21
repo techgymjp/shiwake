@@ -28,8 +28,8 @@
   // 文言・大将のセリフは js/i18n.js にまとめている
   const { t, fill } = I18N;
   const nameOf = (fish) => I18N.fishName(fish);
-  const fmtTime = (ms) => Ranking.formatTime(ms, I18N.lang);
-  const say = (text) => Sound.say(text, I18N.lang);
+  const fmtTime = (ms) => Ranking.formatTime(ms, I18N.locale);
+  const say = (text) => Sound.say(text, I18N.speech);
 
   // ---------- 大将のイラスト ----------
   function chefSvg(mood = 'normal') {
@@ -444,7 +444,7 @@
             <span class="pos">${MEDALS[i] || `${i + 1}`}</span>
             <span class="who">${escapeHtml(r.name)}<small>${escapeHtml(r.rankIdx != null ? rankText(r.rankIdx).title : r.title)}${r.redo ? ` · ${t('redoUsed', { n: r.redo })}` : ''}</small></span>
             <span class="pts">${r.score}<small>/${r.total}</small></span>
-            <span class="time">${fmtTime(r.time)}<small>${Ranking.formatDate(r.date)}</small></span>
+            <span class="time">${fmtTime(r.time)}<small>${Ranking.formatDate(r.date, I18N.locale)}</small></span>
           </li>`).join('')}</ol>`
       : `<p class="empty">${t('empty')}</p>`;
     $('btn-ranking-clear').hidden = !rows.length;
@@ -535,12 +535,51 @@
   });
 
   // ---------- 言語の切り替え ----------
-  $('tg-lang').addEventListener('click', () => {
+  // 言語の名前はその言語で書く（どの言語を選んでいても自分の言語を見つけられるように）
+  const langSel = $('sel-lang');
+  I18N.langs.forEach((l) => langSel.add(new Option(l.name, l.code)));
+  // 選択欄の幅は、いちばん長い言語名ではなく選んでいる言語名に合わせる
+  function fitLangSel() {
+    const probe = document.createElement('span');
+    probe.className = 'toggle lang';
+    probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+    probe.textContent = langSel.selectedOptions[0]?.text || '';
+    document.body.appendChild(probe);
+    langSel.style.width = `${Math.ceil(probe.getBoundingClientRect().width) + 20}px`;
+    probe.remove();
+  }
+  langSel.value = I18N.lang;
+  langSel.addEventListener('change', () => {
     Sound.play('tap');
-    I18N.setLang(I18N.lang === 'ja' ? 'en' : 'ja');
+    I18N.setLang(langSel.value);
   });
+  // 音のボタンは「♪ BGM」のように絵文字と名前に分けて出す。
+  // 画面が狭くて上のボタンが1行に収まらないときは、名前を隠して絵文字だけにする（名前は読み上げ用に aria-label に残す）
+  const bar = document.querySelector('.sound-toggles');
+  function layoutToggles() {
+    fitLangSel();
+    bar.classList.remove('compact');
+    bar.querySelectorAll('[data-label]').forEach((el) => {
+      const text = t(el.dataset.label);
+      const cut = text.indexOf(' ');
+      const icon = document.createElement('span');
+      icon.textContent = cut > 0 ? text.slice(0, cut) : text;
+      const label = document.createElement('span');
+      label.className = 'lbl';
+      label.textContent = cut > 0 ? text.slice(cut) : '';
+      el.replaceChildren(icon, label);
+      el.setAttribute('aria-label', cut > 0 ? text.slice(cut + 1) : text);
+    });
+    const rowHeight = Math.max(...[...bar.children].filter((c) => !c.hidden).map((c) => c.offsetHeight));
+    if (bar.offsetHeight > rowHeight * 1.5) bar.classList.add('compact');
+  }
+  document.fonts?.ready.then(layoutToggles);
+  document.fonts?.addEventListener?.('loadingdone', layoutToggles);
+  window.addEventListener('resize', layoutToggles);
+  layoutToggles();
   // 表示中の画面を、選んだ言語で描き直す
   I18N.onChange(() => {
+    layoutToggles();
     const active = document.querySelector('.screen.active').id.replace('screen-', '');
     if (active === 'title') renderGenres();
     if (active === 'ranking') renderRanking();
@@ -720,6 +759,7 @@
   $('ad-privacy-link').addEventListener('click', (e) => { e.preventDefault(); Ads.showPrivacyOptions(); });
   // アプリの WebView では音声読み上げが使えないので「声」ボタンを隠す
   $('tg-voice').hidden = !Sound.hasVoice;
+  layoutToggles();
 
   I18N.apply();
   $('privacy-link').href = t('privacyUrl');

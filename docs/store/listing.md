@@ -89,9 +89,13 @@ Pick the right fish from two look-alikes! A sushi chef's quiz with 100 pairs.
 | アプリのアイコン | `icon-512.png` | 512 × 512 |
 | フィーチャー グラフィック（日本語） | `feature-graphic.png` | 1024 × 500 |
 | フィーチャー グラフィック（英語） | `feature-graphic-en.png` | 1024 × 500 |
-| スマートフォンのスクリーンショット（日本語） | `ja-1-title.png` 〜 `ja-5-result.png` | 1080 × 1920（縦） |
-| スマートフォンのスクリーンショット（英語） | `en-1-title.png` 〜 `en-5-result.png` | 1080 × 1920（縦） |
+| ゲーム画面（15 言語、キャプションなし） | `shots/<言語>-1-title.png` 〜 `shots/<言語>-5-result.png` | 1080 × 1920（縦） |
+| Google Play 用のストア画像（15 言語、キャプションつき） | `play/<ストアの言語>/screenshots/`・`feature-graphic.png` | 1080 × 1920 / 1024 × 500 |
 
 スクリーンショットの内容: 1 タイトル（ジャンル選び）/ 2 大将の注文 / 3 正解と見分けポイント / 4 見分け図鑑 / 5 全問正解の結果画面
 
-ゲームを自動操作して撮影しています（アプリと同じ表示）。機械翻訳で追加した他の言語には、英語の画像を使ってください。
+ゲームを自動操作して撮影しています（アプリと同じ表示）。ゲームは 15 言語（ja・en・es・pt・de・fr・it・ko・zh・id・ru・vi・tr・th・ar）に対応しているので、各言語のストア画像はその言語のゲーム画面です。
+
+作り直すとき（リポジトリの直下で）:
+1. `node docs/store/play-src/capture.js` … ゲーム画面を `shots/` に撮る（言語コードを並べるとその言語だけ）
+2. `node docs/store/play-src/make.js` … キャプションをつけて `play/` と `fastlane/metadata/android/` に書き出す

@@ -197,28 +197,40 @@ const Sound = (() => {
 
   // ---------- 大将の声（ブラウザの音声合成） ----------
   const synth = window.speechSynthesis;
-  const chosen = { ja: null, en: null };
+  let voices = [];
+  const chosen = {};
+  // 男性っぽい声があれば優先（日本語と英語。ほかの言語はその言語の最初の声）
+  const MALE = /otoya|ichiro|keita|男性|daniel|alex|fred|david|male|jorge|diego|thomas|luca|yuri|reed|rocko/i;
   function pickVoice() {
     if (!synth) return;
-    const all = synth.getVoices();
-    // 男性っぽい声があれば優先
-    const ja = all.filter((v) => /^ja/i.test(v.lang));
-    chosen.ja = ja.find((v) => /otoya|ichiro|keita|male|男性/i.test(v.name)) || ja[0] || null;
-    const en = all.filter((v) => /^en/i.test(v.lang));
-    chosen.en = en.find((v) => /daniel|alex|fred|david|male/i.test(v.name)) || en.find((v) => /^en-US/i.test(v.lang)) || en[0] || null;
+    voices = synth.getVoices();
+    for (const k of Object.keys(chosen)) delete chosen[k];
+  }
+  // "pt-BR" のような言語タグにいちばん合う声を探す（地域まで一致 → 言語だけ一致）
+  function voiceFor(tag) {
+    if (tag in chosen) return chosen[tag];
+    const lc = tag.toLowerCase().replace('_', '-');
+    const base = lc.split('-')[0];
+    const norm = (v) => v.lang.toLowerCase().replace('_', '-');
+    const exact = voices.filter((v) => norm(v) === lc);
+    const same = exact.length ? exact : voices.filter((v) => norm(v).split('-')[0] === base);
+    chosen[tag] = same.find((v) => MALE.test(v.name)) || same[0] || null;
+    return chosen[tag];
   }
   if (synth) {
     pickVoice();
     synth.addEventListener?.('voiceschanged', pickVoice);
   }
 
-  function say(text, lang = 'ja') {
+  // lang は "ja-JP" "en-US" "pt-BR" などの言語タグ
+  function say(text, lang = 'ja-JP') {
     if (!settings.voice || !synth) return;
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text.replace(/[「」…]/g, ''));
-    u.lang = lang === 'en' ? 'en-US' : 'ja-JP';
-    if (chosen[lang]) u.voice = chosen[lang];
-    u.rate = lang === 'en' ? 1.05 : 1.15;
+    u.lang = lang;
+    const v = voiceFor(lang);
+    if (v) u.voice = v;
+    u.rate = /^ja/i.test(lang) ? 1.15 : 1.05;
     u.pitch = 0.75;
     u.volume = 1;
     synth.speak(u);

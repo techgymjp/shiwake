@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- ポルトガル語（ブラジル以外の地域）もブラジルと同じ名前にする -->
+    <string name="app_name">Peixes Gêmeos</string>
+    <string name="title_activity_main">Peixes Gêmeos</string>
+</resources>

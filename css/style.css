@@ -428,16 +428,16 @@ body {
 /* ---------- 図鑑・おさらい ---------- */
 .zukan-title { text-align: center; font-size: 1.8rem; font-weight: 900; margin-top: 0; }
 .zukan-title small { font-size: 1rem; padding: 2px 10px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 999px; vertical-align: middle; }
-.zukan, .review { display: grid; gap: 18px; }
+.zukan, .review { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .pair {
   background: var(--paper);
   border: 4px solid var(--ink);
   border-radius: var(--radius);
   padding: 12px 16px 4px;
   box-shadow: var(--shadow);
-  text-align: left;
+  text-align: start;
 }
-.pair-fish { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair-fish { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .pair figure { margin: 0; text-align: center; }
 .pair svg { display: block; width: 100%; height: auto; }
 .pair figcaption {
@@ -621,9 +621,9 @@ body {
 .ranking .pos { font-size: 1.5rem; font-weight: 900; text-align: center; }
 .ranking .who { font-weight: 900; overflow-wrap: anywhere; }
 .ranking small { display: block; font-size: .72rem; font-weight: 800; color: var(--muted); }
-.ranking .pts { font-size: 1.4rem; font-weight: 900; text-align: right; }
+.ranking .pts { font-size: 1.4rem; font-weight: 900; text-align: end; }
 .ranking .pts small { display: inline; font-size: .85rem; }
-.ranking .time { font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; }
+.ranking .time { font-weight: 900; text-align: end; font-variant-numeric: tabular-nums; }
 .ranking .empty { margin: 0; padding: 28px 16px; text-align: center; font-weight: 800; }
 .btn.danger { background: #ffe1e1; color: var(--ng); }
 
@@ -633,13 +633,15 @@ body {
   font-weight: 900;
   color: var(--pink);
   font-size: 1.15rem;
+  max-width: 92%;
+  text-align: center;
   animation: throb .8s ease-in-out infinite;
 }
 
 @media (max-width: 520px) {
   .ranking li { grid-template-columns: 2.2em 1fr auto; gap: 6px; padding: 9px 10px; }
-  .ranking .time { grid-column: 2 / 4; text-align: left; font-size: .85rem; }
-  .ranking .time small { display: inline; margin-left: 6px; }
+  .ranking .time { grid-column: 2 / 4; text-align: start; font-size: .85rem; }
+  .ranking .time small { display: inline; margin-inline-start: 6px; }
 }
 
 /* 図鑑 */
@@ -667,8 +669,8 @@ body {
   color: var(--ink);
 }
 .logo-sub:empty { display: none; }
-html[lang="en"] .bubble { line-height: 1.45; }
-html[lang="en"] .card .name { font-size: 1rem; line-height: 1.25; }
+html:not([lang="ja"]) .bubble { line-height: 1.45; }
+html:not([lang="ja"]) .card .name { font-size: 1rem; line-height: 1.25; }
 
 /* ---------- アプリ版：一時停止・リワード・バナー・タイトル下の表示 ---------- */
 .pause-btn { cursor: pointer; font: inherit; font-weight: 900; color: var(--ink); }
@@ -753,3 +755,49 @@ body.has-banner #app { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0
   text-decoration: none;
 }
 .store-link:hover { transform: translate(-1px, -2px); }
+
+/* ---------- 右から左に書く言語（アラビア語） ---------- */
+html[dir="rtl"] .bubble { text-align: right; }
+html[dir="rtl"] .bubble::before { left: auto; right: -20px; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent var(--ink); }
+html[dir="rtl"] .bubble::after { left: auto; right: -13px; border-width: 8px 0 8px 14px; border-color: transparent transparent transparent var(--paper); }
+html[dir="rtl"] .chip.combo { margin-left: 0; margin-right: auto; }
+/* ロゴの漢字と、左右の魚（「左の魚」「右の魚」の並び）は向きを変えない */
+html[dir="rtl"] .logo, html[dir="rtl"] .choices, html[dir="rtl"] .title-fish { direction: ltr; }
+html[dir="rtl"] .choices .card { direction: rtl; }
+/* 「3 / 10」「10 / 10」のような数字は左から右のまま */
+html[dir="rtl"] #q-count, html[dir="rtl"] .result-score { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] .ranking .pts { unicode-bidi: plaintext; }
+
+/* ---------- 言語選び ---------- */
+select.toggle.lang {
+  appearance: none;
+  -webkit-appearance: none;
+  max-width: 11em;
+  padding-right: 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23fff'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 9px 6px;
+  text-overflow: ellipsis;
+}
+html[dir="rtl"] select.toggle.lang { padding-right: 10px; padding-left: 22px; background-position: left 8px center; }
+select.toggle.lang option { color: var(--ink); background: #fff; text-shadow: none; }
+
+/* ---------- 言語ごとのフォント ----------
+   丸ゴシック（M PLUS Rounded 1c）にない文字は、その言語向けの端末のフォントで出す。
+   繁体字は日本語の字形にならないよう、中国語のフォントを先にする */
+html[lang^="zh"] body { font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+html[lang="ko"] body { font-family: "M PLUS Rounded 1c", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+html[lang="th"] body { font-family: "M PLUS Rounded 1c", "Noto Sans Thai", "Thonburi", "Leelawadee UI", "Tahoma", sans-serif; }
+html[lang="ar"] body { font-family: "M PLUS Rounded 1c", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", "Tahoma", sans-serif; }
+/* タイ語・アラビア語は上下に伸びる文字があるので行の高さを少し広げる */
+html[lang="th"] .bubble, html[lang="ar"] .bubble, html[lang="th"] .card .name, html[lang="ar"] .card .name { line-height: 1.7; }
+
+/* ドイツ語・ロシア語などの長い単語で、魚の名前が枠からはみ出さないよう折り返す */
+.pair figcaption, .card .name, .chip, .bubble, .point { overflow-wrap: anywhere; hyphens: auto; }
+.pair figcaption { max-width: 100%; box-sizing: border-box; }
+/* 狭い画面では、上の音・言語のボタンを折り返して画面に収める */
+.sound-toggles { max-width: calc(100vw - 20px); flex-wrap: wrap; justify-content: flex-end; }
+.sound-toggles.compact .toggle .lbl { display: none; }
+/* 図鑑・ランキングの見出しの「100組」は途中で折り返さない */
+.zukan-title small { white-space: nowrap; display: inline-block; }
