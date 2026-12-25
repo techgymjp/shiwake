@@ -351,7 +351,11 @@
 
   // ---------- SNS シェア ----------
   // シェアするリンク先（ゲームの紹介記事）
-  const SHARE_URL = 'https://techgym.jp/column/claude-code-game-shiwake/';
+  // シェアで共有するのは Web 版（GitHub Pages）の URL
+  const SHARE_URL = 'https://techgymjp.github.io/shiwake/';
+  // シェアにつけるハッシュタグ（ゲーム名と #techgym。同じものは2回つけない）
+  const shareTags = () => [...new Set([t('hashtag'), 'techgym'])];
+  const tagLine = () => shareTags().map((h) => `#${h}`).join(' ');
   let shareText = '';
 
   function shareUrl() {
@@ -367,8 +371,8 @@
     const url = shareUrl();
     const enc = encodeURIComponent;
     // web-only:start（X・LINE・Facebook のボタンは Web 版だけ。アプリには入れない：scripts/build-web.js が消す）
-    $('share-x').href = `https://twitter.com/intent/tweet?text=${enc(shareText)}&url=${enc(url)}&hashtags=${enc(t('hashtag'))}`;
-    $('share-line').href = `https://line.me/R/msg/text/?${enc(`${shareText}\n${url}`)}`;
+    $('share-x').href = `https://twitter.com/intent/tweet?text=${enc(shareText)}&url=${enc(url)}&hashtags=${enc(shareTags().join(','))}`;
+    $('share-line').href = `https://line.me/R/msg/text/?${enc(`${shareText}\n${tagLine()}\n${url}`)}`;
     $('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`;
     // web-only:end
     // アプリでは端末の共有メニューを使う
@@ -385,7 +389,7 @@
   }
 
   async function copyShare() {
-    const text = `${shareText}\n${shareUrl()} #${t('hashtag')}`;
+    const text = `${shareText}\n${shareUrl()} ${tagLine()}`;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -403,11 +407,11 @@
   async function nativeShare() {
     const share = plugin('Share');
     if (share) {
-      try { await share.share({ title: t('htmlTitle'), text: `${shareText}\n#${t('hashtag')}`, url: shareUrl(), dialogTitle: t('shareTitle') }); } catch { /* キャンセル */ }
+      try { await share.share({ title: t('htmlTitle'), text: `${shareText}\n${tagLine()}`, url: shareUrl(), dialogTitle: t('shareTitle') }); } catch { /* キャンセル */ }
       return;
     }
     try {
-      await navigator.share({ title: t('htmlTitle'), text: `${shareText}\n#${t('hashtag')}`, url: shareUrl() });
+      await navigator.share({ title: t('htmlTitle'), text: `${shareText}\n${tagLine()}`, url: shareUrl() });
     } catch { /* キャンセルされたときは何もしない */ }
   }
 
